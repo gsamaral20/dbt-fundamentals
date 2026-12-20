@@ -9,7 +9,7 @@ payments as (
 payment_orders as (
     select 
         order_id,
-        sum(amount) as amount
+        sum(case when status = 'success' then amount end) as amount
     from payments
     group by order_id
 

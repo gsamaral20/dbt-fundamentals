@@ -3,5 +3,6 @@ select
         ORDERID as order_id,
         PAYMENTMETHOD as payment_method,
         STATUS as status,
-        round(AMOUNT/100, 2) as amount
+        round(AMOUNT/100, 2) as amount,
+        CREATED as created_at
     from raw.stripe.payment
