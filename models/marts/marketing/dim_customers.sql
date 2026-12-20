@@ -29,7 +29,7 @@ customer_orders as (
 lifetime_value as (
     select 
         customer_id,
-        round(sum(amount)/100, 2) as lifetime_value
+        sum(amount) as lifetime_value
     from fct_orders
     group by customer_id
 ),
