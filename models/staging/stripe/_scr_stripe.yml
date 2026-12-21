@@ -1,9 +1,29 @@
 sources:
  - name: stripe
+   description: raw payment data from Stripe
    database: raw
    schema: stripe
    tables:
     - name: payment
+      description: raw payments data
+      columns:
+       - name: id
+         description: primary key
+         data_tests:
+          - unique
+          - not_null
+       - name: orderid
+         description: foreign key to the order
+       - name: paymentmethod
+         description: method used to make the payment
+       - name: status
+         description: status of the payment
+       - name: amount
+         description: payment amount in cents
+       - name: created
+         description: date the payment was created
+       - name: _batched_at
+         description: timestamp when the payment was loaded
       config:
        freshness:
         warn_after:

@@ -1,15 +1,37 @@
 sources:
  - name: jaffle_shop
+   description: a clone of a Postgres database
    database: raw
    schema: jaffle_shop
    tables:
     - name: customers
+      description: raw customers data
       columns:
-       - name: id 
+       - name: id
+         description: primary key
          data_tests:
           - unique
           - not_null
+       - name: first_name
+         description: customer's first name
+       - name: last_name
+         description: customer's last name
     - name: orders
+      description: raw orders data
+      columns:
+       - name: id
+         description: primary key
+         data_tests:
+          - unique
+          - not_null
+       - name: user_id
+         description: foreign key to the customer
+       - name: order_date
+         description: date the order was placed
+       - name: status
+         description: status of the order
+       - name: _etl_loaded_at
+         description: timestamp when the order was loaded
       config:
        freshness:
         warn_after:
